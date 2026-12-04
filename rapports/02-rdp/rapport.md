@@ -24,19 +24,19 @@ RDP (Remote Desktop Protocol) est un protocole qui permet de contrôler à dista
 
 1. **Bridge**: VM éteinte, VirtualBox > Configuration > Réseau > Mode d'accès :**Accès par pont**.
 
-![Illustration](images/figure-01.png)
+![Illustration](figure-01.png)
 
 1. **Installer xrdp**:
 
 `sudo apt update && sudo apt install xrdp -yinstalle le serveur RDP sur Debian.`
 
-![Illustration](images/figure-02.png)
+![Illustration](figure-02.png)
 
 1. **Démarrer le service**:
 
 `sudo systemctl enable --now xrdpdémarre le service maintenant et à chaque démarrage.`
 
-![Illustration](images/figure-03.png)
+![Illustration](figure-03.png)
 
 1. **Éviter l'écran noir**:
 
@@ -50,28 +50,28 @@ donne à xrdp l'accès aux certificats, ce qui évite l'écran noir.
 
 ## *ip*aaffiche l'IP de la VM, à saisir côté client.
 
-![Illustration](images/figure-04.png)
+![Illustration](figure-04.png)
 
 ## Note l'adresse inet (ex. 192.168.x.x)192.168.1.74/24
 
 ## **Sur Windows**
 
-![Illustration](images/figure-05.png)
+![Illustration](figure-05.png)
 
 1. Win + R → écris mstsc → Entrée.
 
-![Illustration](images/figure-06.png)
+![Illustration](figure-06.png)
 
 1. Entre l'IP de la VM.
 
-![Illustration](images/figure-07.png)
+![Illustration](figure-07.png)
 
 1. Accepte l'avertissement de certificat.
 
 1. Utilisateur birane + mot de passe.
 
-![Illustration](images/figure-08.png)
+![Illustration](figure-08.png)
 
 1. Résultat
 
-![Illustration](images/figure-09.png)
+![Illustration](figure-09.png)
