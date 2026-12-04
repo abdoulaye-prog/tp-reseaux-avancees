@@ -14,7 +14,7 @@
 
 `ip a`
 
-![Illustration](images/figure-01.png)
+![Illustration](figure-01.png)
 
 # Partie 1 : Installation et Configuration du Serveur VNC
 
@@ -24,7 +24,7 @@
 
 Cette commande met à jour la liste des paquets et installe les mises à jour disponibles.
 
-![Illustration](images/figure-02.png)
+![Illustration](figure-02.png)
 
 ## 2. Installation du serveur VNC
 
@@ -32,7 +32,7 @@ Cette commande met à jour la liste des paquets et installe les mises à jour di
 
 Cette commande installe TigerVNC, le serveur VNC utilisé dans ce TP.
 
-![Illustration](images/figure-03.png)
+![Illustration](figure-03.png)
 
 ## 3. Configuration de l’environnement de bureau
 
@@ -56,7 +56,7 @@ Cette commande arrête le serveur afin de configurer son fichier de démarrage.
 
 Le fichierxstartupindique quel environnement de bureau lancer dans la session VNC. Avec cette version de TigerVNC, il se trouve dans~/.config/tigervnc/et non dans~/.vnc/. Il lance ici GNOME, déjà installé. Contenu du fichier :
 
-![Illustration](images/figure-04.png)
+![Illustration](figure-04.png)
 
 Rendre le script exécutable :
 
@@ -74,7 +74,7 @@ Avant la relance, il faut fermer la session graphique de l’utilisateur sur la 
 
 La première commande relance le serveur. L’option-localhost nol’ouvre au réseau : par défaut, TigerVNC sur Debian n’accepte que les connexions locales à la VM. La deuxième commande montre que la session :2 est active, et la troisième que le port 5902 est en écoute sur toutes les interfaces (0.0.0.0).
 
-![Illustration](images/figure-05.png)
+![Illustration](figure-05.png)
 
 # Partie 2 : Connexion depuis une Machine Cliente
 
@@ -88,13 +88,13 @@ Dans le champ « Serveur VNC », on saisit l’adresse IP de la VM suivie du num
 
 `192.168.1.124:2`
 
-![Illustration](images/figure-06.png)
+![Illustration](figure-06.png)
 
 ## 3. Test de la connexion
 
 Le bureau Debian de la VM s’affiche sur l’écran de Windows : la connexion fonctionne.
 
-![Illustration](images/figure-07.png)
+![Illustration](figure-07.png)
 
 # Partie 3 : Sécurisation de la Connexion VNC avec un Tunnel SSH
 
@@ -118,11 +118,11 @@ Sur la VM, le serveur VNC est relancé pour n’accepter que les connexions loca
 
 Le port 5902 écoute maintenant uniquement sur 127.0.0.1 : seul le tunnel peut atteindre le serveur VNC.
 
-![Illustration](images/figure-08.png)
+![Illustration](figure-08.png)
 
 ## Sans le tunnel, la connexion directe à192.168.1.124:2est maintenant refusée :
 
-![Illustration](images/figure-09.png)
+![Illustration](figure-09.png)
 
 Sur Windows, dans PowerShell, on ouvre le tunnel :
 
@@ -130,23 +130,23 @@ Sur Windows, dans PowerShell, on ouvre le tunnel :
 
 Cette commande relie le port 5902 de Windows au port 5902 de la VM à travers SSH. La fenêtre doit rester ouverte pendant toute la connexion.
 
-![Illustration](images/figure-10.png)
+![Illustration](figure-10.png)
 
 Vérification que le tunnel écoute sur Windows :
 
 `netstat -an | findstr 5902`
 
-![Illustration](images/figure-11.png)
+![Illustration](figure-11.png)
 
 ## 2. Connexion au serveur VNC via le tunnel
 
 ## Dans TigerVNC Viewer, on se connecte àlocalhost:5902au lieu de l’adresse IP de la VM :
 
-![Illustration](images/figure-12.png)
+![Illustration](figure-12.png)
 
 Après la saisie du mot de passe VNC, le bureau de la VM s’affiche. L’avertissement « connexion non sécurisée » de TigerVNC est normal : le chiffrement est assuré par le tunnel SSH.
 
-![Illustration](images/figure-13.png)
+![Illustration](figure-13.png)
 
 ## 3. Vérification du chiffrement
 
@@ -154,7 +154,7 @@ Après la saisie du mot de passe VNC, le bureau de la VM s’affiche. L’averti
 
 Les lignes « Accepted password for birane » montrent que la connexion est bien passée par SSH. On utilisejournalctlcar le fichier/var/log/auth.log, cité dans le TP, n’existe pas par défaut sur Debian.
 
-![Illustration](images/figure-14.png)
+![Illustration](figure-14.png)
 
 # TP noVNC : Mise en Place d’un Accès noVNC pour le Contrôle à Distance via un Navigateur Web
 
@@ -174,19 +174,19 @@ TigerVNC est déjà installé (voir Partie 1).
 
 Cette commande installe git, nécessaire pour télécharger noVNC, ainsi que websockify (voir l’étape 4).
 
-![Illustration](images/figure-15.png)
+![Illustration](figure-15.png)
 
 `cd /opt && sudo git clone https://github.com/novnc/noVNC.git`
 
 ## Cette commande télécharge noVNC dans le répertoire/opt.
 
-![Illustration](images/figure-16.png)
+![Illustration](figure-16.png)
 
 `cd /opt/noVNC && ls`
 
 ## Le dossier contient bienvnc.htmlet le dossierutils.
 
-![Illustration](images/figure-17.png)
+![Illustration](figure-17.png)
 
 ### 4. Installation de Websockify
 
@@ -208,7 +208,7 @@ Le serveur VNC est lancé sur l’écran :2 (port 5902), avec le mot de passe VN
 
 Le proxy relie le port 6080 (navigateur) au serveur VNC (localhost:5902). Le port est 5902 et non 5901 comme dans le TP, car le serveur est sur l’écran :2. L’avertissement « could not find self.pem » est normal : il n’y a pas de certificat, donc pas de HTTPS. La fenêtre doit rester ouverte.
 
-![Illustration](images/figure-18.png)
+![Illustration](figure-18.png)
 
 ### 2. Accéder à noVNC via le navigateur
 
@@ -216,7 +216,7 @@ Le proxy relie le port 6080 (navigateur) au serveur VNC (localhost:5902). Le por
 
 La page noVNC s’ouvre dans le navigateur. Elle signale que lancer sans HTTPS n’est pas recommandé.
 
-![Illustration](images/figure-19.png)
+![Illustration](figure-19.png)
 
 ## Étape 5 : Sécuriser la Connexion avec un Tunnel SSH
 
@@ -230,13 +230,13 @@ Ce tunnel relie le port 6080 de Windows au port 6080 de la VM à travers SSH. La
 
 ## La ligneLISTENINGsur127.0.0.1:6080confirme que le tunnel est ouvert.
 
-![Illustration](images/figure-20.png)
+![Illustration](figure-20.png)
 
 ### 2. Accéder à noVNC via le tunnel
 
 `http://localhost:6080/vnc.html`
 
-![Illustration](images/figure-21.png)
+![Illustration](figure-21.png)
 
 ## Étape 6 : Tests et Vérification
 
@@ -244,11 +244,11 @@ Ce tunnel relie le port 6080 de Windows au port 6080 de la VM à travers SSH. La
 
 Après un clic sur « Connecter » et la saisie du mot de passe VNC, le bureau de la VM s’affiche dans le navigateur :
 
-![Illustration](images/figure-22.png)
+![Illustration](figure-22.png)
 
 Test d’une interaction : ouverture d’un terminal dans le bureau.
 
-![Illustration](images/figure-23.png)
+![Illustration](figure-23.png)
 
 ### 2. Stabilité du service
 
